@@ -18,3 +18,12 @@ def health() -> dict[str, str]:
 @app.post("/sort-ticket", response_model=TicketResponse)
 def sort_ticket(ticket: TicketRequest) -> TicketResponse:
     return classify_ticket(ticket)
+
+@app.get("/")
+def root():
+    return {
+        "message": "QueueStorm API is running",
+        "health": "/health",
+        "sort_ticket": "/sort-ticket",
+        "docs": "/docs"
+    }
